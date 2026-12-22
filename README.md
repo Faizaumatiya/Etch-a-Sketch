@@ -4,7 +4,7 @@ A browser sketchpad: move your mouse over the grid to draw a pixelated trail in 
 which build up like pencil shading the more you draw over them.
 As someone who draws on Procreate every day, this was the project I was most excited to build.
 
-**[🔗 Try it live](https://faizaumatiya.github.io/etch-a-sketch/)** &nbsp;·&nbsp; Built with `html` `css` `javascript`
+**[🔗 Try it live](https://faizaumatiya.github.io/Etch-a-Sketch/)** &nbsp;·&nbsp; Built with `html` `css` `javascript`
 
 ![Drawing on the Etch-a-Sketch](./screenshots/demo.gif)
 
