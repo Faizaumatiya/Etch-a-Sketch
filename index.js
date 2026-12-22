@@ -18,13 +18,13 @@ function createDivs(gridSize) {
     gridDiv.appendChild(newDiv);
   }
 }
-let opacityCounter = 0;
-function createRandomRgb() {
+
+function createRandomRgb(opacity) {
   const r = Math.floor(Math.random() * 256);
   const g = Math.floor(Math.random() * 256);
   const b = Math.floor(Math.random() * 256);
-  opacityCounter = opacityCounter + 0.1;
-  return `rgba(${r}, ${g}, ${b}, ${opacityCounter})`;
+
+  return `rgba(${r}, ${g}, ${b}, ${opacity})`;
 }
 
 const gridDiv = document.createElement("div");
@@ -34,7 +34,18 @@ body.appendChild(gridDiv);
 createDivs(16);
 
 gridDiv.addEventListener("mouseover", (event) => {
-  event.target.style.backgroundColor = createRandomRgb();
+  const eachSquare = event.target;
+
+  //eachSquare.dataset.opacity = stores that square's opacity.
+
+  if (!eachSquare.classList.contains("items")) return;
+
+  let opacity = Number(eachSquare.dataset.opacity || 0);
+  //give range
+  opacity = Math.min(opacity + 0.1, 1);
+  eachSquare.dataset.opacity = opacity;
+  console.log(eachSquare.dataset.opacity);
+  eachSquare.style.backgroundColor = createRandomRgb(opacity);
 });
 
 buttonGrid.addEventListener("click", () => {
@@ -45,7 +56,7 @@ buttonGrid.addEventListener("click", () => {
     alert("size can't be 0");
   } else if (resp > 0 && resp <= 100) {
     console.log(resp);
-    //fucntion for grid generation
+    //function for grid generation
     createGrid(resp);
   } else if (resp > 100) {
     alert("Max is 100");
